@@ -5,14 +5,14 @@ import { User } from '../models/user.js';
 
 export const authenticate = async (req, res, next) => {
   try {
-    const { accessToken, sessionId } = req.cookies;
-    if (!accessToken) {
+    const { accessToken, sessionId } = req.cookies || {};
+    if (typeof accessToken !== 'string' || !accessToken) {
       throw createHttpError(401, 'Missing access token');
     }
-    if (!sessionId) {
+    if (typeof sessionId !== 'string' || !sessionId) {
       throw createHttpError(401, 'Missing session ID');
     }
-    if (!mongoose.isValidObjectId(sessionId)) {
+    if (!mongoose.isValidObjectId(sessionId) || !/^[0-9a-f]{64}$/.test(accessToken)) {
       throw createHttpError(401, 'Session not found');
     }
 
