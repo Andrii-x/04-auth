@@ -10,20 +10,20 @@ import {
 import { authenticate } from '../middleware/authenticate.js';
 import {
   createNoteSchema,
+  getAllNotesSchema,
   noteIdSchema,
-  updateNoteSchema,
+  patchNoteSchema,
 } from '../validations/notesValidation.js';
 
 const notesRoutes = Router();
 
-notesRoutes.get('/notes', authenticate, getAllNotes);
+notesRoutes.get('/notes', authenticate, celebrate(getAllNotesSchema), getAllNotes);
 notesRoutes.get('/notes/:noteId', authenticate, celebrate(noteIdSchema), getNoteById);
 notesRoutes.post('/notes', authenticate, celebrate(createNoteSchema), createNote);
 notesRoutes.patch(
   '/notes/:noteId',
   authenticate,
-  celebrate(noteIdSchema),
-  celebrate(updateNoteSchema),
+  celebrate(patchNoteSchema),
   updateNote,
 );
 notesRoutes.delete('/notes/:noteId', authenticate, celebrate(noteIdSchema), deleteNote);

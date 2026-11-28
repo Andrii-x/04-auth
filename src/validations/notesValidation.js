@@ -11,6 +11,15 @@ export const createNoteSchema = {
   }),
 };
 
+export const getAllNotesSchema = {
+  [Segments.QUERY]: Joi.object({
+    page: Joi.number().integer().min(1),
+    perPage: Joi.number().integer().min(1).max(100),
+    tag: Joi.string().valid(...TAGS),
+    search: Joi.string().trim(),
+  }),
+};
+
 export const updateNoteSchema = {
   [Segments.BODY]: Joi.object({
     title: Joi.string().trim(),
@@ -23,4 +32,9 @@ export const updateNoteSchema = {
 
 export const noteIdSchema = {
   [Segments.PARAMS]: Joi.object({ noteId: Joi.string().hex().length(24).required() }),
+};
+
+export const patchNoteSchema = {
+  ...noteIdSchema,
+  ...updateNoteSchema,
 };
