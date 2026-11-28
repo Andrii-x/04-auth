@@ -1,14 +1,15 @@
-import { Joi, Segments, celebrate } from 'celebrate';
+import { Joi, Segments } from 'celebrate';
 
-export const registerUserSchema = Joi.object({
-  email: Joi.string().email().required(),
-  password: Joi.string().min(8).required(),
-});
+export const registerUserSchema = {
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().email().required(),
+    password: Joi.string().min(8).required(),
+  }),
+};
 
-export const loginUserSchema = Joi.object({
-  email: Joi.string().email().required(),
-  password: Joi.string().required(),
-});
-
-export const validateRegisterUser = celebrate({ [Segments.BODY]: registerUserSchema });
-export const validateLoginUser = celebrate({ [Segments.BODY]: loginUserSchema });
+export const loginUserSchema = {
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().email().required(),
+    password: Joi.string().required(),
+  }),
+};

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { celebrate } from 'celebrate';
 import {
   createNote,
   deleteNote,
@@ -8,16 +9,23 @@ import {
 } from '../controllers/notesController.js';
 import { authenticate } from '../middleware/authenticate.js';
 import {
-  validateCreateNote,
-  validateNoteId,
-  validateUpdateNote,
+  createNoteSchema,
+  getAllNotesSchema,
+  noteIdSchema,
+  updateNoteSchema,
 } from '../validations/notesValidation.js';
 
-export const notesRoutes = Router();
+const notesRoutes = Router();
 
-notesRoutes.use(authenticate);
-notesRoutes.get('/', getAllNotes);
-notesRoutes.get('/:noteId', validateNoteId, getNoteById);
-notesRoutes.post('/', validateCreateNote, createNote);
-notesRoutes.patch('/:noteId', validateNoteId, validateUpdateNote, updateNote);
-notesRoutes.delete('/:noteId', validateNoteId, deleteNote);
+notesRoutes.get('/notes', authenticate, celebrate(getAllNotesSchema), getAllNotes);
+notesRoutes.get('/notes/:noteId', authenticate, celebrate(noteIdSchema), getNoteById);
+notesRoutes.post('/notes', authenticate, celebrate(createNoteSchema), createNote);
+notesRoutes.patch(
+  '/notes/:noteId',
+  authenticate,
+  celebrate(updateNoteSchema),
+  updateNote,
+);
+notesRoutes.delete('/notes/:noteId', authenticate, celebrate(noteIdSchema), deleteNote);
+
+export default notesRoutes;

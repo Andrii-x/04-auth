@@ -10,13 +10,13 @@ const noteSchema = new mongoose.Schema(
     },
     content: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
     },
     tag: {
       type: String,
       enum: TAGS,
-      required: true,
+      default: 'Todo',
     },
     userId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -26,5 +26,8 @@ const noteSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+noteSchema.index({ tag: 1 });
+noteSchema.index({ userId: 1 });
 
 export const Note = mongoose.models.Note || mongoose.model('Note', noteSchema);
