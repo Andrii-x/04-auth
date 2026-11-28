@@ -1,17 +1,17 @@
-import { Joi, Segments, celebrate } from 'celebrate';
+import { Joi, Segments } from 'celebrate';
 import { TAGS } from '../constants/tags.js';
 
-const noteFields = {
-  title: Joi.string().trim().required(),
-  content: Joi.string().trim().required(),
-  tag: Joi.string().valid(...TAGS).required(),
+export const createNoteSchema = {
+  [Segments.BODY]: Joi.object({
+    title: Joi.string().trim().required(),
+    content: Joi.string().trim().default(''),
+    tag: Joi.string()
+      .valid(...TAGS)
+      .default('Todo'),
+  }),
 };
 
-export const validateCreateNote = celebrate({
-  [Segments.BODY]: Joi.object(noteFields),
-});
-
-export const validateUpdateNote = celebrate({
+export const updateNoteSchema = {
   [Segments.BODY]: Joi.object({
     title: Joi.string().trim(),
     content: Joi.string().trim(),
@@ -19,8 +19,8 @@ export const validateUpdateNote = celebrate({
   })
     .min(1)
     .required(),
-});
+};
 
-export const validateNoteId = celebrate({
+export const noteIdSchema = {
   [Segments.PARAMS]: Joi.object({ noteId: Joi.string().hex().length(24).required() }),
-});
+};
