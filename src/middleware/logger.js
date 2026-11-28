@@ -1,3 +1,11 @@
-import morgan from 'morgan';
+import pinoHttp from 'pino-http';
 
-export const logger = morgan('dev');
+export const logger = pinoHttp({
+	transport: {
+		target: 'pino-pretty',
+		options: {
+			colorize: true,
+			translateTime: 'SYS:standard',
+		},
+	},
+});
