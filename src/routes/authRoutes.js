@@ -1,15 +1,18 @@
 import { Router } from 'express';
+import { celebrate } from 'celebrate';
 import {
   loginUser,
   logoutUser,
   refreshUserSession,
   registerUser,
 } from '../controllers/authController.js';
-import { validateLoginUser, validateRegisterUser } from '../validations/authValidation.js';
+import { loginUserSchema, registerUserSchema } from '../validations/authValidation.js';
 
-export const authRoutes = Router();
+const authRoutes = Router();
 
-authRoutes.post('/register', validateRegisterUser, registerUser);
-authRoutes.post('/login', validateLoginUser, loginUser);
+authRoutes.post('/register', celebrate(registerUserSchema), registerUser);
+authRoutes.post('/login', celebrate(loginUserSchema), loginUser);
 authRoutes.post('/refresh', refreshUserSession);
 authRoutes.post('/logout', logoutUser);
+
+export default authRoutes;
