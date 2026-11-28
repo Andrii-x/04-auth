@@ -25,7 +25,7 @@ export const noteIdSchema = {
 };
 
 export const updateNoteSchema = {
-  ...noteIdSchema,
+  [Segments.PARAMS]: Joi.object({ noteId: Joi.string().hex().length(24).required() }),
   [Segments.BODY]: Joi.object({
     title: Joi.string().trim(),
     content: Joi.string().trim(),
