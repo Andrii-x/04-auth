@@ -12,7 +12,7 @@ import {
   createNoteSchema,
   getAllNotesSchema,
   noteIdSchema,
-  patchNoteSchema,
+  updateNoteSchema,
 } from '../validations/notesValidation.js';
 
 const notesRoutes = Router();
@@ -23,7 +23,7 @@ notesRoutes.post('/notes', authenticate, celebrate(createNoteSchema), createNote
 notesRoutes.patch(
   '/notes/:noteId',
   authenticate,
-  celebrate(patchNoteSchema),
+  celebrate(updateNoteSchema),
   updateNote,
 );
 notesRoutes.delete('/notes/:noteId', authenticate, celebrate(noteIdSchema), deleteNote);
